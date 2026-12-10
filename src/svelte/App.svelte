@@ -11,7 +11,7 @@
     import StageControlBar from "./StageControlBar/StageControlBar.svelte";
 
     $effect(() => {
-        document.title = Project.name ? `${Project.name} - Katnip Editor` : "Katnip Editor";
+        document.title = Project.name ? `${Project.name} - CattyMod Code` : "CattyMod Code";
     });
 </script>
 
