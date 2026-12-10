@@ -1,21 +1,21 @@
 :root {
-    --bg-main: #1d1d1d;
-    --bg-dark: #171717;
-    --bg-code: #1e1e1e;
-    --bg-lighter: #222;
-    --bg-light: #333;
-    --bg-highlight: #18b518b0;
+    --bg-main: #151d2b;
+    --bg-dark: #101725;
+    --bg-code: #192438;
+    --bg-lighter: #1e2b40;
+    --bg-light: #293b55;
+    --bg-highlight: #187bffb0;
 
-    --border-main: #3a3a3a;
-    --border-dark: #333;
-    --border-lighter: #444;
-    --border-light: #555;
-    --border-highlight: #19d919b0;
+    --border-main: #30435e;
+    --border-dark: #293b55;
+    --border-lighter: #3b5272;
+    --border-light: #50698b;
+    --border-highlight: #1985ffb0;
 
     --text-main: #fff;
-    --text-seco: #ccc;
-    --text-gray: #a4a4a4;
-    --text-highlight: #19d919;
+    --text-seco: #ccd9eb;
+    --text-gray: #9aabc2;
+    --text-highlight: #3996ff;
     --font: sans-serif;
 
     --terminal-log: #6272a4;
