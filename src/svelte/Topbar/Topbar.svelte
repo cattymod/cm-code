@@ -67,7 +67,7 @@
 <div class="topbar">
     <div class="l">
         <img src={logo} alt="Katnip Logo" width="30" height="30" />
-        <p>Katnip</p>
+        <p>Code</p>
         <hr class="vertical" />
         <div class="menuWrap">
             <button onclick={(e) => toggle("file", e)} title="File">
