@@ -8,8 +8,9 @@ import type {
     TerminalLine,
 } from "./types";
 
+
 export const Project: ProjectConfig = $state({
-    name: "My Project",
+    name: "Dango",
     files: {
         type: "directory",
         name: "/",
@@ -38,24 +39,11 @@ export const Project: ProjectConfig = $state({
                 name: "assets",
                 path: "/assets",
                 files: {
-                    "placeholder.png": {
+                    "dango.svg": {
                         type: "file",
-                        name: "placeholder.png",
-                        path: "/assets/placeholder.png",
+                        name: "dango.svg",
+                        path: "/assets/dango.svg",
                         contentIdx: 3,
-                    },
-                },
-            },
-            data: {
-                type: "directory",
-                name: "data",
-                path: "/data",
-                files: {
-                    "config.json": {
-                        type: "file",
-                        name: "config.json",
-                        path: "/data/config.json",
-                        contentIdx: 4,
                     },
                 },
             },
@@ -86,87 +74,38 @@ export function uploadFile(name: string, bytes: Uint8Array) {
     const contentIdx = ProjectContent.push(content) - 1;
     Project.files.files[name] = { type: "file", name, path: `/${name}`, contentIdx };
 }
-ProjectContent[0] = `This is a Katnip project.
+
+ProjectContent[0] = `This is a Dango project.
 Edit main.knip and press the green flag to run it.
 `;
-ProjectContent[1] = `public score: num = 0;
 
-proc award(points: num) -> void {
-    score += points;
-}
-
-sprite Cat {
-    costume "./assets/placeholder.png";
-
-    private config: dict<str, str | num> = import("./data/config.json");
-
-    events.onFlag() {
-        looks.say(Str(config["greeting"]), Num(config["greetingSeconds"]));
-
-        pen.down();
-        for (side, 4) {
-            motion.forward(100);
-            motion.turn(90);
-            award(10);
-        }
-        pen.up();
-        looks.say(f"Scored {score}!", 2);
-    }
+ProjectContent[1] = `sprite Dango {
+    costume "./assets/dango.svg";
 }
 `;
-ProjectContent[2] = `# Katnip compilation settings
+
+ProjectContent[2] = `# Dango project settings
 
 # --- Web-Editor Options ---
 
-# Decide how the web editor submits your project for compilation
-# "open-editor" -> Send my current file and any imported files
-# "main" -> Search for a file named "main.knip", fallback to "open-editor"
-compilation = "open-editor" # enum: (open-editor, main)
-
-# Enable / Disable Turbo mode
-# True -> Enabled; everything runs as fast as possible
-# False -> Disabled; everything runs 'normally'
-turboMode = false # enum: (true, false)
-
+compilation = "open-editor"
+turboMode = false
 
 # --- Compiler Options ---
 
-# Decide what level of compression the internal ZIP'ing tool uses
-# 1..9 -> Lower = faster but bigger zip file; Higher = slower but smaller zip file
-compression = 6 # type: int[1..9]
-
+compression = 6
 
 # --- Scaffolding Options ---
 
-# Draw pen lines at your screen's resolution instead of the stage's
-highQualityPen = false # enum: (true, false)
-
-# How many times per second scripts run
-framerate = 30 # type: int[1..250]
-
-# Smooth motion between frames
-interpolation = false # enum: (true, false)
-
-# Keep sprites from moving fully off the stage
-fencing = true # enum: (true, false)
-
-# Keep Scratch's limits on things like pen size, costume effects and simultaneous sounds
-miscLimits = true # enum: (true, false)
-
-# How many clones can exist at once
-maxClones = 300 # type: int[1..]
+highQualityPen = false
+framerate = 30
+interpolation = false
+fencing = true
+miscLimits = true
+maxClones = 300
 `;
-ProjectContent[3] = Uint8Array.from(
-    atob(
-        "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAIAAADYYG7QAAAAUUlEQVR42u3WsQ0AIAgEQNZwXddxH9fRBaA0FlxCScJVz8fZM5818nm8H0BAQP1Anw5X+0BAQA1BkhoICEgf8jqAgPQhSQ0EBKQPeR1AQJ1BF4Vldg+3ULQhAAAAAElFTkSuQmCC",
-    ),
-    c => c.charCodeAt(0),
-);
-ProjectContent[4] = `{
-    "greeting": "Hello from data/config.json!",
-    "greetingSeconds": 2
-}
-`;
+
+ProjectContent[3] = `<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="61.49876" height="88.34614" viewBox="0,0,61.49876,88.34614"><g transform="translate(-209.25062,-135.82693)"><g data-paper-data="{&quot;isPaintingLayer&quot;:true}" fill-rule="nonzero" stroke="#000000" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10" stroke-dasharray="" stroke-dashoffset="0" style="mix-blend-mode: normal"><path d="M231.66366,173.91339c-9.14277,0 -16.55443,-7.24756 -16.55443,-16.18792c0,-0.78587 -6.31352,-9.26285 -5.83245,-12.90786c0.40452,-2.76293 9.55433,-0.3003 11.53093,-0.54877c4.86102,-1.00187 5.4542,-2.73129 10.85596,-2.73129c1.57876,0 3.53694,-7.03389 6.07355,-5.48884c4.69159,2.85764 10.48089,15.87384 10.48089,21.67674c0,8.94036 -7.41168,16.18792 -16.55443,16.18792z" data-paper-data="{&quot;index&quot;:null}" fill="#dab1fc" stroke-width="0"/><path d="M254.49773,192.85173c-3.95019,2.74614 -8.14073,4.33933 -12.55592,4.76162c-4.55084,0.43525 -8.46053,0.76116 -12.24363,-2.3874c-7.45344,-6.20327 -8.34307,-19.21037 -2.19171,-24.55014c1.44594,-1.25547 3.26814,-2.45373 4.53075,-3.07615c1.76698,-0.87105 1.91986,-1.00055 5.71606,-1.94996c6.04389,-0.9383 9.92917,-0.90806 14.55274,2.94c7.45344,6.20327 8.43469,16.90662 2.19171,24.26203z" data-paper-data="{&quot;index&quot;:null}" fill="#ff95a7" stroke-width="0"/><path d="M232.32721,218.21403c-2.56114,-5.68425 -1.68892,-8.14742 -0.86406,-12.66379c1.34684,-6.26958 3.91259,-8.71043 9.84623,-10.86565c2.22542,-0.80831 7.74255,-2.38249 10.8511,-2.73285c3.62404,-0.35301 6.7831,0.58103 9.40006,2.45432c2.34915,1.68157 3.03827,2.18205 6.332,6.90816c2.62231,4.47889 4.4898,11.43587 0.7492,16.90554c-3.6011,5.26566 -11.02377,5.95331 -18.58348,5.95331c-8.33056,0 -15.04386,-0.62903 -17.73105,-5.95905z" data-paper-data="{&quot;index&quot;:null}" fill="#78b0ff" stroke-width="0"/><path d="M243.83381,149.33919z" data-paper-data="{&quot;index&quot;:null}" fill="#000000" stroke-width="0"/><path d="M230.20867,157.85149c-1.41148,0 -2.55572,-1.14423 -2.55572,-2.55573c0,-1.41149 1.14423,-2.55572 2.55572,-2.55572c1.4115,0 2.55572,1.14422 2.55572,2.55572c0,1.4115 -1.14422,2.55573 -2.55572,2.55573z" data-paper-data="{&quot;index&quot;:null}" fill="#000000" stroke-width="1.5"/><path d="M243.95029,152.03631c0,1.37058 -0.22211,1.74084 -1.59269,1.74084c-0.68528,0 -0.93531 -0.35186 -1.3844 -0.80094c-0.44908 -0.44908 -0.80093 -0.99542 -0.80093 -1.68071c0 -1.37058 -0.07421 -1.74085 1.29638 -1.74085c1.37058 0 2.48163 1.11107 2.48163 2.48165z" data-paper-data="{&quot;index&quot;:null}" fill="#000000" stroke-width="1.5"/></g></g></svg><!--rotationCenter:30.749379056214906:44.17307242380991-->`;
 export const CodeEditorState: EditorState = $state({
     currentFile: "/main.knip",
     currentFileContent: 1,
