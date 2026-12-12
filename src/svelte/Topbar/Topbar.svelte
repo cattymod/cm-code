@@ -66,7 +66,9 @@
 
 <div class="topbar">
     <div class="l">
-        <img src={logo} alt="Katnip Logo" width="30" height="30" />
+        <a href="https://cattymod.app" title="CattyMod Home">
+    <img src={logo} alt="CattyMod Logo" width="30" height="30" />
+</a>
         <p>Code</p>
         <hr class="vertical" />
         <div class="menuWrap">
